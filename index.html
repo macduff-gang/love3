@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>❤️ Сценарій — 14 лютого</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --rose: #e8a0a8;
+      --rose-deep: #c76b7a;
+      --blush: #f8e0e4;
+      --gold: #d4a574;
+      --cream: #fff5f7;
+      --dark: #1a0a0e;
+    }
+
+    html, body {
+      height: 100%;
+      min-height: -webkit-fill-available;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(160deg, #1a0a0e 0%, #2d1520 50%, #1a0a0e 100%);
+      color: var(--blush);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    }
+
+    /* Контейнер сцен */
+    .scenario {
+      width: 100%;
+      max-width: 520px;
+      min-height: 320px;
+      position: relative;
+      text-align: center;
+    }
+
+    /* Одна сцена */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    }
+
+    .scene.active {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scene.leave {
+      position: absolute;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-20px);
+    }
+
+    .scene .text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 600;
+      color: var(--blush);
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      white-space: pre-line;
+    }
+
+    .scene .sub {
+      font-size: 1.1rem;
+      color: rgba(248, 224, 228, 0.85);
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    .scene .emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: pulse-emoji 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-emoji {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.9; }
+    }
+
+    /* Кнопка "Далі" */
+    .btn-next {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: 2rem;
+      padding: 14px 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--dark);
+      background: linear-gradient(135deg, var(--blush), var(--rose));
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(232, 160, 168, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-next:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 28px rgba(232, 160, 168, 0.5);
+    }
+
+    .btn-next:active {
+      transform: scale(0.98);
+    }
+
+    /* Сцена з кнопками Так/Ні */
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-yes,
+    .btn-no {
+      -webkit-appearance: none;
+      appearance: none;
+      padding: 16px 36px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #c76b7a, #e8a0a8);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(199, 107, 122, 0.5);
+      transform-origin: center center;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 24px rgba(199, 107, 122, 0.6);
+    }
+
+    .btn-no {
+      background: rgba(248, 224, 228, 0.2);
+      color: var(--blush);
+      border: 1px solid rgba(232, 160, 168, 0.4);
+    }
+
+    .btn-no:hover {
+      background: rgba(248, 224, 228, 0.15);
+    }
+
+    /* Фінальна сцена — серця */
+    .scene-final .hearts-celebration {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 2.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .scene-final .hearts-celebration span {
+      animation: heartPop 0.6s ease backwards;
+    }
+
+    .scene-final .hearts-celebration span:nth-child(1) { animation-delay: 0.1s; }
+    .scene-final .hearts-celebration span:nth-child(2) { animation-delay: 0.2s; }
+    .scene-final .hearts-celebration span:nth-child(3) { animation-delay: 0.3s; }
+    .scene-final .hearts-celebration span:nth-child(4) { animation-delay: 0.4s; }
+    .scene-final .hearts-celebration span:nth-child(5) { animation-delay: 0.5s; }
+    .scene-final .hearts-celebration span:nth-child(6) { animation-delay: 0.6s; }
+    .scene-final .hearts-celebration span:nth-child(7) { animation-delay: 0.7s; }
+    .scene-final .hearts-celebration span:nth-child(8) { animation-delay: 0.8s; }
+    .scene-final .hearts-celebration span:nth-child(9) { animation-delay: 0.9s; }
+
+    @keyframes heartPop {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      50% {
+        transform: scale(1.3);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Текст питання при натисканні "Ні" */
+    .question-text {
+      min-height: 3.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .scene .text {
+        font-size: 1.25rem;
+      }
+      .buttons {
+        gap: 0.75rem;
+      }
+      .btn-yes, .btn-no {
+        padding: 14px 28px;
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scenario">
+    <!-- Сцена 1 -->
+    <div class="scene active" data-scene="0">
+      <div class="emoji">💕</div>
+      <p class="text">14 лютого</p>
+      <p class="sub">День, коли кожна секунда — тільки про нас</p>
+      <button type="button" class="btn-next">Далі</button>
+    </div>
+
+    <!-- Сцена 2 -->
+    <div class="scene" data-scene="1">
+      <div class="emoji">✨</div>
+      <p class="text">Я хотів сказати тобі щось особливе...</p>
+      <p class="sub">Тому зробив це по-своєму</p>
+      <button type="button" class="btn-next">Далі</button>
+    </div>
+
+    <!-- Сцена 3 -->
+    <div class="scene" data-scene="2">
+      <div class="emoji">🌹</div>
+      <p class="text">Ти — найкраще, що сталося в моєму житті.</p>
+      <p class="sub">І я хочу, щоб ти знала це кожен день.</p>
+      <button type="button" class="btn-next">Далі</button>
+    </div>
+
+    <!-- Сцена 4 — питання -->
+    <div class="scene" data-scene="3">
+      <p class="text question-text" id="questionText">Будеш моєю валентинкою?</p>
+      <div class="buttons">
+        <button type="button" class="btn-yes" id="btnYes">Так</button>
+        <button type="button" class="btn-no" id="btnNo">Ні</button>
+      </div>
+    </div>
+
+    <!-- Сцена 5 — фінал -->
+    <div class="scene scene-final" data-scene="4">
+      <div class="hearts-celebration">
+        <span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span>
+      </div>
+      <p class="text">Я так тебе люблю!</p>
+      <p class="sub">Дякую, що ти є 💖</p>
+    </div>
+  </div>
+
+  <script>
+    const scenes = document.querySelectorAll('.scene');
+    const questionText = document.getElementById('questionText');
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+
+    const noTexts = [
+      'Ти впевнена?',
+      'Точно впевнена?',
+      'Краще скажи так',
+      'Котику, будь ласка',
+      'Натисни так, будь ласка'
+    ];
+
+    const scales = [
+      [1.2, 1.2],
+      [1.5, 1.5],
+      [1.9, 1.9],
+      [2.5, 2.5],
+      [3.2, 3.2]
+    ];
+
+    let currentScene = 0;
+    let noClicks = 0;
+
+    function goToScene(index) {
+      if (index >= scenes.length) return;
+
+      const prev = scenes[currentScene];
+      const next = scenes[index];
+
+      prev.classList.remove('active');
+      prev.classList.add('leave');
+
+      setTimeout(() => {
+        prev.classList.remove('leave');
+        next.classList.add('active');
+        currentScene = index;
+      }, 400);
+    }
+
+    document.querySelectorAll('.btn-next').forEach((btn, i) => {
+      btn.addEventListener('click', () => goToScene(i + 1));
+    });
+
+    btnNo.addEventListener('click', () => {
+      if (noClicks < noTexts.length) {
+        questionText.textContent = noTexts[noClicks];
+        const [sx, sy] = scales[noClicks];
+        btnYes.style.transform = `scale(${sx}, ${sy})`;
+        btnYes.style.position = 'relative';
+        btnYes.style.zIndex = '10';
+        noClicks++;
+      }
+    });
+
+    btnYes.addEventListener('click', () => {
+      goToScene(4);
+    });
+  </script>
+</body>
+</html>
